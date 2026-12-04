@@ -1,7 +1,7 @@
 BỘ NỘP ĐỒ ÁN – NHÓM 12
 Đề tài: Quản lý cửa hàng thời trang (TaiFashion)
 Trường Đại học Sài Gòn – Ngôn ngữ lập trình C#
-GVHD: Phùng Thái Thiên Trang
+GVHD: ThS.NCS. Phùng Thái Thiên Trang
 Sinh viên: Nguyễn Thiên Tài – 3123411264 – DCT123C6
 
 1. Báo cáo nộp: BaoCao_Nhom12_QuanLyCuaHangThoiTrang.pdf (20 trang).

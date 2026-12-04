@@ -2,6 +2,8 @@
 
 ---
 
+UBND TP. HỒ CHÍ MINH
+
 TRƯỜNG ĐẠI HỌC SÀI GÒN
 
 ĐỒ ÁN HỌC PHẦN
@@ -14,7 +16,7 @@ QUẢN LÝ CỬA HÀNG THỜI TRANG
 
 Ứng dụng TaiFashion
 
-Giảng viên hướng dẫn: Phùng Thái Thiên Trang
+Giảng viên hướng dẫn: ThS.NCS. Phùng Thái Thiên Trang
 
 Nhóm thực hiện: Nhóm 12
 
@@ -22,7 +24,7 @@ Nhóm thực hiện: Nhóm 12
 | --- | --- | --- | --- |
 | 1 | Nguyễn Thiên Tài | 3123411264 | DCT123C6 |
 
-Tháng 12/2026
+TP. HỒ CHÍ MINH, THÁNG 12 NĂM 2026
 
 
 ---
@@ -503,8 +505,6 @@ Tài khoản khách đã băm mật khẩu và phân quyền; tài khoản nhân
 
 ## 4. Tài liệu tham khảo
 
-[1] C-w4-YeuCauDoAn.pdf; C-w7-YeuCauDoAn.pdf, tài liệu yêu cầu học phần trong thư mục dự án.
-[2] Mã nguồn GUI, BUS, DAO, DTO và script/script.sql của đồ án.
-[3] Microsoft Learn: https://learn.microsoft.com/dotnet/desktop/winforms/ ; https://learn.microsoft.com/sql/relational-databases/
-[4] ClosedXML Documentation: https://docs.closedxml.io/ .
+[1] Microsoft Learn: https://learn.microsoft.com/dotnet/desktop/winforms/ ; https://learn.microsoft.com/sql/relational-databases/
+[2] ClosedXML Documentation: https://docs.closedxml.io/ .
 
