@@ -457,42 +457,13 @@ Trong IDE, mở solution .slnx, chọn GUI (desktop) hoặc Web làm startup pro
 
 ---
 
-# IV. KIỂM TRA VÀ KỊCH BẢN DEMO
-
-## 6. Kết quả kiểm tra đã thực hiện
-
-Ngày 04/12/2026, build toàn solution desktop/web thành công (0 lỗi). Còn cảnh báo NuGet của System.Security.Cryptography.Pkcs 9.0.18; cần rà soát khi triển khai. Bộ statistics-smoke đạt 6/6 kiểm tra thống kê quý.
-
-Web đạt 46/46 kiểm tra tự động trên CSDL thử độc lập: đăng ký/trùng dữ liệu, đăng nhập, quyền khách/quản lý, giá giả, đặt lặp, duyệt đồng thời và rollback thiếu kho. Kiểm tra trình duyệt xác nhận chọn dòng cập nhật subform, tỷ lệ 2/3–1/3, lọc/xóa chọn và bố cục điện thoại. CSDL thử được xóa sau khi chạy, không ghi vào dữ liệu cửa hàng.
-
-Ảnh desktop và web trong báo cáo được chụp từ mã chạy. Ảnh web sử dụng dữ liệu kiểm thử; giỏ bán hàng desktop chỉ nhập trong bộ nhớ. Nhật ký build, kiểm tra và ảnh minh chứng được đóng gói cùng báo cáo.
-
-## 7. Kịch bản demo đề xuất khi bảo vệ
-
-| Bước | Thao tác và kết quả cần quan sát |
-| --- | --- |
-| 1 | Đăng nhập đúng/sai; tài khoản nhân viên không mở mục chỉ dành cho quản lý. |
-| 2 | Tạo loại, nhà cung cấp, sản phẩm và biến thể trên CSDL demo; thử trùng mã. |
-| 3 | Lập phiếu nhập 5 đơn vị; đối chiếu tổng phiếu và tồn tăng đúng 5. |
-| 4 | Bán 2 đơn vị, giảm 10%; đối chiếu tiền và tồn giảm đúng 2; thử bán vượt tồn. |
-| 5 | Chọn hóa đơn/phiếu nhập để xem ListView; tìm nâng cao AND/OR/NOT. |
-| 6 | Xem bảng Q1–Q4 theo ba đối tượng; thử khoảng ngày ngược và kỳ không có dữ liệu. |
-| 7 | Xuất/nhập Excel, in PDF; trên web đăng ký, đặt hàng, chọn đơn ở main và xem subform. |
-| 8 | Quản trị duyệt/từ chối đơn, khách hủy đơn chờ; đối chiếu hóa đơn và tồn trên desktop. |
-
-Các bước trên là kịch bản bảo vệ; kết quả kiểm thử đã chạy được nêu riêng ở trên. Hướng dẫn và kiểm tra web: GUI/Web/README.md và tests/web_smoke.py; bằng chứng tại output/web-verification và nhật ký build.
-
-
-
----
-
 # V. SẢN PHẨM ĐỒ ÁN VÀ KẾT LUẬN
 
 ## 1. Thành phần bàn giao
 
 Mã nguồn gồm solution, năm project GUI, Web, BUS, DAO, DTO, script CSDL, ảnh sản phẩm, bộ kiểm thử và tệp Excel demo. Tải tại GitHub bằng Code → Download ZIP hoặc sao chép repository. Hướng dẫn cài đặt nằm trong README.md và GUI/Web/README.md.
 
-Báo cáo Word/PDF và hình minh họa được lưu tại output/bao-cao trong repository. Bản PDF khổ A4 gồm 20 trang, font Times New Roman 13, sẵn sàng in ở tỷ lệ 100%.
+Báo cáo Word/PDF và hình minh họa được lưu tại output/bao-cao trong repository. Bản PDF khổ A4 gồm 19 trang, font Times New Roman 13, sẵn sàng in ở tỷ lệ 100%.
 
 Repository mã nguồn:
 
