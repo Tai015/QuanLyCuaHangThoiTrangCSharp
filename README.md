@@ -5,7 +5,7 @@
 | Thông tin | Nội dung |
 | --- | --- |
 | Nhóm | 12 |
-| Giảng viên hướng dẫn | Phùng Thái Thiên Trang |
+| Giảng viên hướng dẫn | ThS.NCS. Phùng Thái Thiên Trang |
 | Sinh viên | Nguyễn Thiên Tài |
 | MSSV / Lớp | 3123411264 / DCT123C6 |
 

@@ -6,6 +6,8 @@ UBND TP. HỒ CHÍ MINH
 
 TRƯỜNG ĐẠI HỌC SÀI GÒN
 
+![Logo Trường Đại học Sài Gòn](hinh-anh/logo_sgu.png)
+
 ĐỒ ÁN HỌC PHẦN
 
 NGÔN NGỮ LẬP TRÌNH C#
@@ -420,7 +422,14 @@ Bước 2. Script có đường dẫn vật lý .mdf/.ldf theo máy tạo script
 CREATE DATABASE QuanLyCuaHangThoiTrang;
 ```
 
-Bước 3. Dữ liệu mẫu có trong script/them-du-lieu-san-pham.sql và script/them-du-lieu-day-du.sql. Đọc điều kiện kiểm tra trùng, thứ tự và nội dung từng script trước khi chạy; chọn bộ dữ liệu phù hợp, không chạy chồng tùy ý. Tài khoản demo phải lấy từ bộ dữ liệu thực tế đã nạp.
+Bước 3. Dữ liệu mẫu có trong hai tệp:
+
+```text
+script/them-du-lieu-san-pham.sql
+script/them-du-lieu-day-du.sql
+```
+
+Đọc điều kiện kiểm tra trùng, thứ tự và nội dung từng script trước khi chạy; chọn bộ dữ liệu phù hợp, không chạy chồng tùy ý. Tài khoản demo phải lấy từ bộ dữ liệu thực tế đã nạp.
 
 ## 4. Cấu hình kết nối
 
