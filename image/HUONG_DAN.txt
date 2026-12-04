@@ -1,0 +1,10 @@
+﻿BỘ 30 ẢNH SẢN PHẨM THỜI TRANG
+
+- 30 ảnh JPG: 5 áo nam, 10 váy/đầm nữ, 5 túi/ba lô, 5 giày nam, 5 giày dép nữ.
+- Nguồn: bộ dữ liệu sản phẩm mẫu DummyJSON (https://dummyjson.com/docs/products).
+- Mỗi ảnh dùng một sản phẩm nguồn riêng; URL nguồn cụ thể nằm trong danh-sach-san-pham.csv.
+- Ảnh đã được chuyển từ WebP sang JPG, ghép nền trắng nếu có nền trong suốt.
+- CSV dùng UTF-8 BOM, có thể mở bằng Excel; tên sản phẩm tiếng Việt là tên gợi ý để làm dữ liệu demo.
+- MaSPGoiY SP001–SP030 chỉ là mã gợi ý, cần đối chiếu mã hiện có trước khi nhập CSDL.
+- HinhAnh là đường dẫn tương đối tính từ thư mục gốc dự án. Chưa sửa CSDL hay cấu hình ứng dụng.
+- Khi chạy từ thư mục bin, cần sao chép thư mục image đến vị trí ứng dụng dùng để đọc ảnh hoặc chọn đúng đường dẫn gốc.

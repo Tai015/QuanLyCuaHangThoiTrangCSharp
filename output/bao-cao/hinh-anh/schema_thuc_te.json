@@ -1,0 +1,590 @@
+[
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "MaBT",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "MaSP",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "Size",
+    "Kieu": "nvarchar",
+    "DoDai": 20,
+    "ChoNull": false
+  },
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "MauSac",
+    "Kieu": "nvarchar",
+    "DoDai": 60,
+    "ChoNull": false
+  },
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "DonGiaNhap",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "DonGiaBan",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "BienTheSanPham",
+    "Cot": "SoLuongTon",
+    "Kieu": "int",
+    "DoDai": 4,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTDonDat",
+    "Cot": "MaDDH",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTDonDat",
+    "Cot": "MaBT",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTDonDat",
+    "Cot": "SoLuong",
+    "Kieu": "int",
+    "DoDai": 4,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTDonDat",
+    "Cot": "DonGia",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTDonDat",
+    "Cot": "ThanhTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTHD",
+    "Cot": "MaHD",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTHD",
+    "Cot": "MaBT",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTHD",
+    "Cot": "SoLuong",
+    "Kieu": "int",
+    "DoDai": 4,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTHD",
+    "Cot": "DonGia",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTHD",
+    "Cot": "ThanhTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTPN",
+    "Cot": "MaPN",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTPN",
+    "Cot": "MaBT",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTPN",
+    "Cot": "SoLuong",
+    "Kieu": "int",
+    "DoDai": 4,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTPN",
+    "Cot": "DonGiaNhap",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "CTPN",
+    "Cot": "ThanhTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "MaDDH",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "NgayDat",
+    "Kieu": "datetime",
+    "DoDai": 8,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "MaKH",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "DiaChiGiao",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "GhiChu",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": true
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "PhanTramGiam",
+    "Kieu": "int",
+    "DoDai": 4,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "TongTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "ThanhTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "TrangThai",
+    "Kieu": "varchar",
+    "DoDai": 20,
+    "ChoNull": false
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "MaNVXuLy",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": true
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "NgayXuLy",
+    "Kieu": "datetime",
+    "DoDai": 8,
+    "ChoNull": true
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "LyDoTuChoi",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": true
+  },
+  {
+    "Bang": "DonDatHang",
+    "Cot": "MaHD",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": true
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "MaHD",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "NgayLap",
+    "Kieu": "datetime",
+    "DoDai": 8,
+    "ChoNull": false
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "MaNV",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "MaKH",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "TongTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "PhanTramGiam",
+    "Kieu": "int",
+    "DoDai": 4,
+    "ChoNull": false
+  },
+  {
+    "Bang": "HoaDon",
+    "Cot": "ThanhTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "MaKH",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "HoTen",
+    "Kieu": "nvarchar",
+    "DoDai": 200,
+    "ChoNull": false
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "GioiTinh",
+    "Kieu": "nvarchar",
+    "DoDai": 6,
+    "ChoNull": true
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "NgaySinh",
+    "Kieu": "date",
+    "DoDai": 3,
+    "ChoNull": true
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "SDT",
+    "Kieu": "varchar",
+    "DoDai": 15,
+    "ChoNull": false
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "Email",
+    "Kieu": "varchar",
+    "DoDai": 100,
+    "ChoNull": true
+  },
+  {
+    "Bang": "KhachHang",
+    "Cot": "DiaChi",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": true
+  },
+  {
+    "Bang": "LoaiSanPham",
+    "Cot": "MaLoai",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "LoaiSanPham",
+    "Cot": "TenLoai",
+    "Kieu": "nvarchar",
+    "DoDai": 200,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhaCungCap",
+    "Cot": "MaNCC",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhaCungCap",
+    "Cot": "TenNCC",
+    "Kieu": "nvarchar",
+    "DoDai": 200,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhaCungCap",
+    "Cot": "SDT",
+    "Kieu": "varchar",
+    "DoDai": 15,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhaCungCap",
+    "Cot": "Email",
+    "Kieu": "varchar",
+    "DoDai": 100,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhaCungCap",
+    "Cot": "DiaChi",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "MaNV",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "HoTen",
+    "Kieu": "nvarchar",
+    "DoDai": 200,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "GioiTinh",
+    "Kieu": "nvarchar",
+    "DoDai": 6,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "NgaySinh",
+    "Kieu": "date",
+    "DoDai": 3,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "SDT",
+    "Kieu": "varchar",
+    "DoDai": 15,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "DiaChi",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "ChucVu",
+    "Kieu": "nvarchar",
+    "DoDai": 100,
+    "ChoNull": true
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "TenDangNhap",
+    "Kieu": "varchar",
+    "DoDai": 50,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "MatKhau",
+    "Kieu": "varchar",
+    "DoDai": 64,
+    "ChoNull": false
+  },
+  {
+    "Bang": "NhanVien",
+    "Cot": "VaiTro",
+    "Kieu": "varchar",
+    "DoDai": 20,
+    "ChoNull": false
+  },
+  {
+    "Bang": "PhieuNhap",
+    "Cot": "MaPN",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "PhieuNhap",
+    "Cot": "NgayNhap",
+    "Kieu": "datetime",
+    "DoDai": 8,
+    "ChoNull": false
+  },
+  {
+    "Bang": "PhieuNhap",
+    "Cot": "MaNV",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "PhieuNhap",
+    "Cot": "MaNCC",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "PhieuNhap",
+    "Cot": "TongTien",
+    "Kieu": "decimal",
+    "DoDai": 9,
+    "ChoNull": false
+  },
+  {
+    "Bang": "SanPham",
+    "Cot": "MaSP",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "SanPham",
+    "Cot": "TenSP",
+    "Kieu": "nvarchar",
+    "DoDai": 300,
+    "ChoNull": false
+  },
+  {
+    "Bang": "SanPham",
+    "Cot": "MaLoai",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "SanPham",
+    "Cot": "ThuongHieu",
+    "Kieu": "nvarchar",
+    "DoDai": 100,
+    "ChoNull": true
+  },
+  {
+    "Bang": "SanPham",
+    "Cot": "HinhAnh",
+    "Kieu": "nvarchar",
+    "DoDai": 510,
+    "ChoNull": true
+  },
+  {
+    "Bang": "SanPhamNCC",
+    "Cot": "MaSP",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "SanPhamNCC",
+    "Cot": "MaNCC",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "TaiKhoanKhachHang",
+    "Cot": "MaKH",
+    "Kieu": "varchar",
+    "DoDai": 10,
+    "ChoNull": false
+  },
+  {
+    "Bang": "TaiKhoanKhachHang",
+    "Cot": "TenDangNhap",
+    "Kieu": "varchar",
+    "DoDai": 50,
+    "ChoNull": false
+  },
+  {
+    "Bang": "TaiKhoanKhachHang",
+    "Cot": "MatKhau",
+    "Kieu": "varchar",
+    "DoDai": 64,
+    "ChoNull": false
+  },
+  {
+    "Bang": "ThamSo",
+    "Cot": "TenThamSo",
+    "Kieu": "varchar",
+    "DoDai": 50,
+    "ChoNull": false
+  },
+  {
+    "Bang": "ThamSo",
+    "Cot": "GiaTri",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": false
+  },
+  {
+    "Bang": "ThamSo",
+    "Cot": "MoTa",
+    "Kieu": "nvarchar",
+    "DoDai": 400,
+    "ChoNull": true
+  }
+]

@@ -1,0 +1,15 @@
+@page "/dang-nhap"
+@page "/quan-tri/dang-nhap"
+<PageTitle>@(Admin?"Đăng nhập quản trị":"Đăng nhập") | TaiFashion</PageTitle>
+<section class="auth-shell">
+    <aside class="auth-story"><span class="eyebrow">TAIFASHION / MEMBERS</span><h1>@(Admin?"Chăm chút từng đơn hàng.":"Phong cách mới, bắt đầu từ bạn.")</h1><p>@(Admin?"Theo dõi, xác nhận và quản lý đơn đặt hàng của cửa hàng.":"Đăng nhập để đặt hàng và theo dõi những lựa chọn yêu thích của bạn.")</p><span class="story-mark" aria-hidden="true">TF.</span></aside>
+    <div class="auth-panel"><span class="eyebrow">@(Admin?"KHÔNG GIAN QUẢN TRỊ":"CHÀO MỪNG TRỞ LẠI")</span><h2>@(Admin?"Đăng nhập quản trị":"Đăng nhập")</h2><Notice />
+        <form method="post" action="@(Admin?"/tai-khoan/quan-tri":"/tai-khoan/dang-nhap")" class="stack-form"><AntiforgeryToken />
+            <div class="field"><label for="username">Tên đăng nhập</label><input id="username" name="TenDangNhap" required maxlength="50" autocomplete="username" /></div>
+            <div class="field"><label for="password">Mật khẩu</label><input id="password" name="MatKhau" type="password" required maxlength="128" autocomplete="current-password" /></div>
+            <button class="button wide">Đăng nhập <span aria-hidden="true">→</span></button>
+        </form>
+        @if(Admin) { <p class="muted">Dùng tài khoản nhân viên có vai trò Quản lý.</p><a class="text-link" href="/dang-nhap">Đăng nhập khách hàng</a> }
+        else { <p>Chưa có tài khoản? <a class="text-link" href="/dang-ky">Đăng ký ngay</a></p> }
+    </div>
+</section>

@@ -1,0 +1,166 @@
+<div class="page-heading">
+    <span class="eyebrow">@(Admin ? "TAIFASHION / QUẢN TRỊ" : "HÀNH TRÌNH MUA SẮM")</span>
+    <h1>@(Admin ? "Đơn đặt hàng" : "Đơn của tôi")</h1>
+    <p class="muted">@(Admin ? "Chọn mã đơn ở bảng trên để xem các sản phẩm và xử lý tại bảng dưới." : "Theo dõi trạng thái, chi tiết sản phẩm và hủy đơn khi còn chờ xác nhận.")</p>
+</div>
+<Notice />
+@if (error is not null)
+{
+    <div class="notice error" role="alert">@error</div>
+}
+else
+{
+    @if (Admin)
+    {
+        <div class="stats-grid">
+            <div class="stat-card"><span>Tổng đơn</span><strong>@orders.Count</strong></div>
+            <div class="stat-card"><span>Chờ xác nhận</span><strong>@orders.Count(x => x.TrangThai == "ChoXacNhan")</strong></div>
+            <div class="stat-card"><span>Đã xác nhận</span><strong>@orders.Count(x => x.TrangThai == "DaXacNhan")</strong></div>
+            <div class="stat-card"><span>Giá trị đơn đã xác nhận</span><strong>@Money(orders.Where(x => x.TrangThai == "DaXacNhan").Sum(x => x.ThanhTien))</strong></div>
+        </div>
+    }
+    <form method="get" action="@BasePath" class="filter-bar">
+        <div class="field search-field"><label for="order-q">Tìm đơn hàng</label><input id="order-q" name="q" value="@Search" placeholder="@(Admin ? "Mã đơn, tên khách, số điện thoại…" : "Mã đơn hàng…")" /></div>
+        <div class="field"><label for="status">Trạng thái</label><select id="status" name="status"><option value="">Tất cả trạng thái</option>@foreach (var status in Statuses) { <option value="@status" selected="@(Filter == status)">@Status(status)</option> }</select></div>
+        <button class="button">Lọc đơn hàng</button><a class="text-link" href="@BasePath">Đặt lại</a>
+    </form>
+    @if (selectionError is not null)
+    {
+        <div class="notice error" role="alert">@selectionError</div>
+    }
+    @if (!Admin)
+    {
+        <div class="customer-orders">
+            @if (visibleOrders.Count == 0)
+            {
+                <div class="panel workspace-empty">Bạn chưa có đơn hàng phù hợp.</div>
+            }
+            @foreach (var don in visibleOrders)
+            {
+                bool isSelected = order?.MaDDH == don.MaDDH;
+                <article class="panel customer-order-card @(isSelected ? "selected-order" : null)" data-order-id="@don.MaDDH">
+                    <div class="customer-order-head">
+                        <div>
+                            <a class="order-select" href="@SelectionUrl(don.MaDDH)">#@don.MaDDH</a>
+                            <small class="muted"> · @don.NgayDat.ToString("dd/MM/yyyy HH:mm")</small>
+                        </div>
+                        <div class="customer-order-meta">
+                            <strong class="subform-total">@Money(don.ThanhTien)</strong>
+                            <span class="status @don.TrangThai">@Status(don.TrangThai)</span>
+                        </div>
+                    </div>
+                    <p class="customer-order-addr"><strong>Giao đến:</strong> @don.DiaChiGiao</p>
+                    @if (isSelected && order is not null)
+                    {
+                        <div class="customer-order-detail">
+                            <div class="table-scroll">
+                                <table>
+                                    <thead><tr><th>Sản phẩm / Size / Màu</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
+                                    <tbody>
+                                    @foreach (var line in order.ChiTiet)
+                                    {
+                                        <tr><td><strong>@line.TenSP</strong><small>@line.Size · @line.MauSac · @line.MaBT</small></td><td>@line.SoLuong</td><td>@Money(line.DonGia)</td><td>@Money(line.ThanhTien)</td></tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="customer-order-footer">
+                                <div>
+                                    @if (!string.IsNullOrWhiteSpace(order.GhiChu)) { <p><strong>Ghi chú:</strong> @order.GhiChu</p> }
+                                    @if (order.NgayXuLy.HasValue) { <p class="muted">Cập nhật: @order.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")</p> }
+                                    @if (!string.IsNullOrWhiteSpace(order.MaHD)) { <p>Hóa đơn: <strong>@order.MaHD</strong></p> }
+                                    @if (!string.IsNullOrWhiteSpace(order.LyDoTuChoi)) { <p><strong>Lý do từ chối:</strong> @order.LyDoTuChoi</p> }
+                                </div>
+                                @if (order.TrangThai == "ChoXacNhan")
+                                {
+                                    <details class="reject-form">
+                                        <summary>Hủy đơn hàng này</summary>
+                                        <form method="post" action="/don-hang/huy" class="stack-form">
+                                            <AntiforgeryToken />
+                                            <input type="hidden" name="MaDDH" value="@order.MaDDH" />
+                                            <p>Bạn xác nhận hủy đơn hàng này?</p>
+                                            <button class="button danger-button">Xác nhận hủy đơn</button>
+                                        </form>
+                                    </details>
+                                }
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="text-link" href="@SelectionUrl(don.MaDDH)">Xem chi tiết sản phẩm</a>
+                    }
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+    <div id="main-subform" class="order-workspace">
+        <section class="panel order-main" aria-labelledby="main-title">
+            <div class="workspace-heading"><h2 id="main-title">Danh sách đơn đặt hàng</h2><span class="muted">@visibleOrders.Count đơn</span></div>
+            <div class="table-scroll workspace-scroll" tabindex="0" role="region" aria-label="Bảng đơn đặt hàng">
+                <table>
+                    <caption class="sr-only">Chọn mã đơn để cập nhật subform phía dưới</caption>
+                    <thead><tr><th>Mã đơn / Ngày đặt</th>@if (Admin) { <th>Khách hàng</th> }<th>Địa chỉ giao hàng</th><th>Thành tiền</th><th>Trạng thái</th></tr></thead>
+                    <tbody>
+                    @foreach (var don in visibleOrders)
+                    {
+                        <tr class="@(order?.MaDDH == don.MaDDH ? "selected-order" : null)" data-order-id="@don.MaDDH" data-href="@SelectionUrl(don.MaDDH)" onclick="if(!event.target.closest('a'))window.location=this.dataset.href">
+                            <td><a class="order-select" href="@SelectionUrl(don.MaDDH)" aria-current="@(order?.MaDDH == don.MaDDH ? "true" : null)" aria-controls="order-subform" aria-label="@("Chọn đơn " + don.MaDDH)">#@don.MaDDH</a><small>@don.NgayDat.ToString("dd/MM/yyyy HH:mm")</small></td>
+                            @if (Admin) { <td>@don.TenKhachHang<small>@don.SDT</small></td> }
+                            <td class="address-cell">@don.DiaChiGiao</td><td>@Money(don.ThanhTien)</td><td><span class="status @don.TrangThai">@Status(don.TrangThai)</span></td>
+                        </tr>
+                    }
+                    @if (visibleOrders.Count == 0)
+                    {
+                        <tr><td colspan="@(Admin ? 5 : 4)" class="workspace-empty">Chưa có đơn hàng phù hợp. Thử đổi điều kiện lọc.</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="order-subform" class="panel order-sub" aria-labelledby="sub-title" data-selected-order="@order?.MaDDH">
+            <div class="workspace-heading"><h2 id="sub-title">Sản phẩm của đơn @(order is null ? "chưa chọn" : "#" + order.MaDDH)</h2>@if (order is not null) { <span class="status @order.TrangThai">@Status(order.TrangThai)</span> }</div>
+            @if (order is null)
+            {
+                <p class="workspace-empty">Chọn một đơn ở bảng trên để hiển thị sản phẩm, thông tin nhận hàng và thao tác.</p>
+            }
+            else
+            {
+                <div class="subform-body">
+                    <div class="table-scroll workspace-scroll" tabindex="0" role="region" aria-label="Sản phẩm của đơn đang chọn">
+                        <table><caption class="sr-only">Sản phẩm trong đơn @order.MaDDH</caption><thead><tr><th>Sản phẩm / Size / Màu</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody>
+                        @foreach (var line in order.ChiTiet)
+                        {
+                            <tr><td><strong>@line.TenSP</strong><small>@line.Size · @line.MauSac · @line.MaBT</small></td><td>@line.SoLuong</td><td>@Money(line.DonGia)</td><td>@Money(line.ThanhTien)</td></tr>
+                        }
+                        </tbody></table>
+                    </div>
+                    <aside class="subform-info">
+                        <p><strong>@order.TenKhachHang</strong> · @order.SDT</p>
+                        <p><strong>Giao đến:</strong> @order.DiaChiGiao</p>
+                        @if (!string.IsNullOrWhiteSpace(order.GhiChu)) { <p><strong>Ghi chú:</strong> @order.GhiChu</p> }
+                        <p><span>Tổng: @Money(order.TongTien) · Giảm: @order.PhanTramGiam%</span><br /><strong class="subform-total">Thành tiền: @Money(order.ThanhTien)</strong></p>
+                        @if (order.NgayXuLy.HasValue) { <p class="muted">Cập nhật: @order.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")</p> }
+                        @if (!string.IsNullOrWhiteSpace(order.MaHD)) { <p>Hóa đơn: <strong>@order.MaHD</strong></p> }
+                        @if (!string.IsNullOrWhiteSpace(order.LyDoTuChoi)) { <p><strong>Lý do từ chối:</strong> @order.LyDoTuChoi</p> }
+                        @if (order.TrangThai == "ChoXacNhan")
+                        {
+                            @if (Admin)
+                            {
+                                <form method="post" action="/quan-tri/don-hang/xu-ly"><AntiforgeryToken /><input type="hidden" name="MaDDH" value="@order.MaDDH" /><input type="hidden" name="ThaoTac" value="duyet" /><button class="button wide">Xác nhận &amp; tạo hóa đơn</button></form>
+                                <details class="reject-form"><summary>Từ chối đơn hàng</summary><form method="post" action="/quan-tri/don-hang/xu-ly" class="stack-form"><AntiforgeryToken /><input type="hidden" name="MaDDH" value="@order.MaDDH" /><input type="hidden" name="ThaoTac" value="tu-choi" /><div class="field"><label for="reason">Lý do từ chối</label><textarea id="reason" name="LyDo" required maxlength="200" rows="2"></textarea></div><button class="button danger-button">Từ chối đơn</button></form></details>
+                            }
+                            else
+                            {
+                                <details class="reject-form"><summary>Hủy đơn hàng này</summary><form method="post" action="/don-hang/huy"><AntiforgeryToken /><input type="hidden" name="MaDDH" value="@order.MaDDH" /><p>Bạn xác nhận hủy đơn hàng này?</p><button class="button danger-button">Xác nhận hủy đơn</button></form></details>
+                            }
+                        }
+                    </aside>
+                </div>
+            }
+        </section>
+    </div>
+    }
+}

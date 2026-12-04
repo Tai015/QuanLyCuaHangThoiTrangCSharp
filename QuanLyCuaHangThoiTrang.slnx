@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BUS/BUS.csproj" />
+  <Project Path="DAO/DAO.csproj" />
+  <Project Path="DTO/DTO.csproj" />
+  <Project Path="GUI/GUI.csproj" />
+  <Project Path="GUI/Web/Web.csproj" Id="5216a051-7ae9-492b-97a7-8eda64f9e97f" />
+</Solution>

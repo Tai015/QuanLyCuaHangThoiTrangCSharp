@@ -1,0 +1,39 @@
+# IDE and generated build files
+.vs/
+.idea/
+.vscode/
+**/bin/
+**/obj/
+**/__pycache__/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pyc
+~$*
+
+# Local settings, credentials and database files
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.mdf
+*.ldf
+*.bak
+
+# Working output, previews and old reference material
+/output/*
+!/output/bao-cao/
+/output/bao-cao/*
+!/output/bao-cao/BaoCao_Nhom12_QuanLyCuaHangThoiTrang.pdf
+!/output/bao-cao/BaoCao_Nhom12_QuanLyCuaHangThoiTrang.docx
+!/output/bao-cao/BaoCao_Nhom12_QuanLyCuaHangThoiTrang.md
+!/output/bao-cao/README_NOP_BAI.txt
+!/output/bao-cao/hinh-anh/
+!/output/SanPham_Demo_Import.xlsx
+/floorplan/
+*.log

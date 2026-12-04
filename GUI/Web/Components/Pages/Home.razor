@@ -1,0 +1,36 @@
+@page "/"
+<PageTitle>Bộ sưu tập | TaiFashion</PageTitle>
+<section class="hero">
+    <div class="hero-copy"><span class="eyebrow">THE EVERYDAY EDIT / 2026</span><h1>Một chút mới.<br />Một chất riêng.</h1><p>Khám phá những thiết kế dễ mặc, dễ yêu — để mỗi ngày là một cách thể hiện chính mình.</p><a class="button" href="#bo-suu-tap">Khám phá bộ sưu tập <span aria-hidden="true">↗</span></a><div class="hero-note"><span>Chọn size &amp; màu yêu thích</span><span>Đặt hàng, cửa hàng xác nhận</span></div></div>
+    <div class="hero-image"><img src="/anh/SP007_vay-nu-mua-he.jpg" alt="Thiết kế váy trong bộ sưu tập TaiFashion" fetchpriority="high" /><span class="image-caption">YOUR STYLE, YOUR STORY.</span><span class="collection-tag">BỘ SƯU TẬP<br /><strong>Everyday essentials</strong></span></div>
+</section>
+<Notice />
+<section id="bo-suu-tap" class="catalog">
+    <div class="section-heading"><div><span class="eyebrow">TỦ ĐỒ CỦA BẠN, THÊM CẢM HỨNG</span><h2>Khám phá sản phẩm</h2></div><span class="muted">@products.Count thiết kế</span></div>
+    <form method="get" action="/" class="filter-bar">
+        <div class="field search-field"><label for="q">Tìm kiếm</label><input id="q" name="q" value="@Query" placeholder="Tên sản phẩm, thương hiệu…" maxlength="100" /></div>
+        <div class="field"><label for="loai">Danh mục</label><select id="loai" name="loai"><option value="">Tất cả danh mục</option>@foreach(var category in categories) { <option value="@category" selected="@(Category==category)">@category</option> }</select></div>
+        <button class="button">Tìm sản phẩm</button><a class="text-link" href="/#bo-suu-tap">Đặt lại</a>
+    </form>
+    @if(error is not null) { <div class="notice error" role="alert">@error</div> }
+    else if(products.Count==0) { <div class="empty-state"><h3>Chưa có sản phẩm phù hợp</h3><p>Thử từ khóa khác hoặc xem tất cả danh mục.</p></div> }
+    else {
+    <div class="product-grid">
+        @foreach(var sp in products)
+        {
+            var available=sp.BienThe.Where(x=>x.SoLuongTon>0).ToList();
+            <article class="product-card">
+                <div class="product-image"><img src="@ImageUrl(sp.HinhAnh)" alt="@sp.TenSP" loading="lazy" width="600" height="750" /><span class="product-category">@sp.TenLoai</span></div>
+                <div class="product-info"><p class="product-brand">@(sp.ThuongHieu ?? "TaiFashion")</p><h3>@sp.TenSP</h3><p class="price">@Money(sp.GiaTu)<small>từ</small></p>
+                @if(available.Count==0) { <p class="muted sold-out">Tạm hết hàng</p> }
+                else {
+                    <form method="post" action="/gio-hang/them" class="add-form"><AntiforgeryToken />
+                        <label class="sr-only" for="@("v-"+sp.MaSP)">Chọn size, màu @sp.TenSP</label>
+                        <select id="@("v-"+sp.MaSP)" name="MaBT">@foreach(var bt in available) { <option value="@bt.MaBT">@bt.Size · @bt.MauSac · @Money(bt.DonGiaBan)</option> }</select>
+                        <input type="hidden" name="SoLuong" value="1" /><button class="button secondary" disabled="@Session.IsAdmin">Thêm vào giỏ <span aria-hidden="true">+</span></button>
+                    </form>
+                }</div>
+            </article>
+        }
+    </div> }
+</section>

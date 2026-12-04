@@ -1,0 +1,4 @@
+@page "/quan-tri/don-hang"
+@attribute [Authorize(Roles="QuanLy")]
+<PageTitle>Quản lý đơn đặt hàng | TaiFashion</PageTitle>
+<OrderWorkspace Admin="true" OrderId="@MaDon" />

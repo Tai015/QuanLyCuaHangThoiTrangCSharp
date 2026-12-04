@@ -1,0 +1,178 @@
+{
+  "source_size": [
+    1549,
+    1015
+  ],
+  "assets": [
+    {
+      "name": "LogoTaiFashion",
+      "file": "LogoTaiFashion.png",
+      "width": 280,
+      "height": 163,
+      "origin": "cropped",
+      "source_bounds": [
+        151,
+        106,
+        431,
+        269
+      ],
+      "description": "Logo moc ao va chu TAIFASHION; nen trong suot."
+    },
+    {
+      "name": "IconUser",
+      "file": "IconUser.png",
+      "width": 160,
+      "height": 160,
+      "origin": "cropped",
+      "source_bounds": [
+        704,
+        130,
+        864,
+        290
+      ],
+      "description": "Icon tai khoan lon; giu hinh nguoi mau trang ben trong."
+    },
+    {
+      "name": "IconLock",
+      "file": "IconLock.png",
+      "width": 64,
+      "height": 64,
+      "origin": "cropped",
+      "source_bounds": [
+        681,
+        505,
+        728,
+        560
+      ],
+      "description": "Icon khoa; nen trong suot."
+    },
+    {
+      "name": "IconEyeOff",
+      "file": "IconEyeOff.png",
+      "width": 64,
+      "height": 64,
+      "origin": "cropped",
+      "source_bounds": [
+        1401,
+        578,
+        1455,
+        626
+      ],
+      "description": "Icon mat gach duoc tach truc tiep tu anh."
+    },
+    {
+      "name": "IconExit",
+      "file": "IconExit.png",
+      "width": 72,
+      "height": 72,
+      "origin": "cropped",
+      "source_bounds": [
+        967,
+        794,
+        1034,
+        852
+      ],
+      "description": "Icon thoat mau do do; nen trong suot."
+    },
+    {
+      "name": "IconLogin",
+      "file": "IconLogin.png",
+      "width": 72,
+      "height": 72,
+      "origin": "cropped",
+      "source_bounds": [
+        930,
+        690,
+        993,
+        750
+      ],
+      "description": "Icon dang nhap mau trang; nen trong suot."
+    },
+    {
+      "name": "IconEye",
+      "file": "IconEye.png",
+      "width": 64,
+      "height": 64,
+      "origin": "derived-not-in-source",
+      "source_bounds": null,
+      "description": "BAN DUNG BO SUNG: anh goc khong co icon mat mo; ve theo mau va net cua IconEyeOff."
+    },
+    {
+      "name": "AnhCuaHang",
+      "file": "AnhCuaHang.png",
+      "width": 494,
+      "height": 387,
+      "origin": "cropped",
+      "source_bounds": [
+        16,
+        603,
+        510,
+        990
+      ],
+      "description": "Phan anh cua hang hinh chu nhat nhin thay ro; da cat bo duong cong va vung che phu."
+    },
+    {
+      "name": "PanelThuongHieu",
+      "file": "PanelThuongHieu.png",
+      "width": 610,
+      "height": 941,
+      "origin": "cropped",
+      "source_bounds": [
+        12,
+        63,
+        622,
+        1004
+      ],
+      "description": "Toan bo panel trai gom logo, chu, anh va duong cong; dung mot PictureBox de bam sat mau."
+    },
+    {
+      "name": "VienCong",
+      "file": "VienCong.png",
+      "width": 127,
+      "height": 941,
+      "origin": "cropped",
+      "source_bounds": [
+        495,
+        63,
+        622,
+        1004
+      ],
+      "description": "Cac doan dai cong mau do/hong nhin thay trong anh; vung bi anh cua hang che van trong suot."
+    },
+    {
+      "name": "DuongKeTieuDe",
+      "file": "DuongKeTieuDe.png",
+      "width": 335,
+      "height": 13,
+      "origin": "cropped",
+      "source_bounds": [
+        960,
+        302,
+        1295,
+        315
+      ],
+      "description": "Duong ke hong/do nam duoi tieu de."
+    },
+    {
+      "name": "NenNutDangNhap",
+      "file": "NenNutDangNhap.png",
+      "width": 794,
+      "height": 83,
+      "origin": "reconstructed-background",
+      "source_bounds": [
+        683,
+        677,
+        1477,
+        760
+      ],
+      "description": "NEN PHUC DUNG: noi suy mau tu vung trong cua nut goc, da bo chu va icon."
+    }
+  ],
+  "notes": [
+    "Source is the screenshot attached by the user in this conversation.",
+    "No project source files or resx files were modified.",
+    "IconEye is a drawn complementary state and is not an extraction.",
+    "NenNutDangNhap is reconstructed from blank rows of the original button.",
+    "Occluded store pixels cannot be recovered by cropping."
+  ]
+}

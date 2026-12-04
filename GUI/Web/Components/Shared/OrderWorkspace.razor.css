@@ -1,0 +1,41 @@
+.order-workspace { display: grid; grid-template-rows: minmax(0, 2fr) minmax(0, 1fr); height: 840px; gap: 16px; scroll-margin-top: 20px; }
+.order-main, .order-sub { padding: 0; min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+.workspace-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); flex: 0 0 auto; }
+.workspace-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+.workspace-heading > span { font-size: 11px; }
+.workspace-scroll { flex: 1; min-height: 0; overflow: auto; }
+.workspace-scroll ::deep table { min-width: 620px; }
+.workspace-scroll ::deep thead { position: sticky; top: 0; z-index: 1; }
+.workspace-scroll ::deep th, .workspace-scroll ::deep td { padding: 13px 18px; }
+.address-cell { max-width: 260px; }
+.selected-order { background: var(--pink); }
+.order-main ::deep tbody tr[data-href] { cursor: pointer; }
+.order-main ::deep tbody tr[data-href]:hover { background: var(--pink); }
+.selected-order ::deep td:first-child { box-shadow: inset 3px 0 0 var(--wine); }
+.order-select { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.subform-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); min-height: 0; flex: 1; }
+.subform-body > .workspace-scroll { border-right: 1px solid var(--line); }
+.subform-body ::deep table { min-width: 480px; }
+.subform-info { min-width: 0; overflow: auto; padding: 16px 20px; font-size: 11px; }
+.subform-info p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.subform-total { color: var(--wine); font-size: 13px; }
+.subform-info ::deep .button { font-size: 11px; min-height: 44px; padding: 10px 12px; }
+.subform-info .reject-form { margin-top: 12px; padding-top: 10px; }
+.workspace-empty { color: var(--muted); text-align: center; padding: 35px 20px; }
+.customer-orders { display: grid; gap: 16px; }
+.customer-order-card { padding: 18px 20px; }
+.customer-order-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.customer-order-meta { display: flex; align-items: center; gap: 12px; }
+.customer-order-addr { margin: 0 0 12px; font-size: 13px; }
+.customer-order-detail { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 8px; }
+.customer-order-footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; }
+.customer-order-footer p { margin: 0 0 6px; }
+@media (max-width: 700px) {
+    .order-workspace { height: auto; grid-template-rows: 420px auto; }
+    .order-sub { min-height: 350px; }
+    .subform-body { grid-template-columns: minmax(0, 1fr); }
+    .subform-body > .workspace-scroll { max-height: 230px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .subform-info { max-height: 340px; }
+    .workspace-heading { padding: 14px; }
+    .workspace-heading h2 { font-size: 14px; }
+}

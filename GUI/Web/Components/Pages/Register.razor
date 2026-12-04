@@ -1,0 +1,16 @@
+@page "/dang-ky"
+<PageTitle>Đăng ký | TaiFashion</PageTitle>
+<section class="auth-shell register-shell">
+    <aside class="auth-story"><span class="eyebrow">TAIFASHION / MEMBERS</span><h1>Gặp gỡ phiên bản tự tin của bạn.</h1><p>Tạo tài khoản để mua sắm và theo dõi đơn hàng của riêng bạn.</p><span class="story-mark" aria-hidden="true">TF.</span></aside>
+    <div class="auth-panel"><span class="eyebrow">RẤT VUI ĐƯỢC GẶP BẠN</span><h2>Tạo tài khoản</h2><Notice />
+        <form method="post" action="/tai-khoan/dang-ky" class="stack-form"><AntiforgeryToken />
+            <div class="field"><label for="fullname">Họ và tên</label><input id="fullname" name="HoTen" required minlength="2" maxlength="100" autocomplete="name" /></div>
+            <div class="form-row"><div class="field"><label for="phone">Số điện thoại</label><input id="phone" name="SDT" type="tel" required pattern="[0-9]{9,15}" maxlength="15" autocomplete="tel" /></div>
+            <div class="field"><label for="email">Email <span class="muted">(tùy chọn)</span></label><input id="email" name="Email" type="email" maxlength="100" autocomplete="email" /></div></div>
+            <div class="field"><label for="new-user">Tên đăng nhập</label><input id="new-user" name="TenDangNhap" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9_.\-]{3,50}" autocomplete="username" /><small>3–50 ký tự: chữ không dấu, số, dấu chấm, gạch ngang hoặc gạch dưới.</small></div>
+            <div class="form-row"><div class="field"><label for="new-pass">Mật khẩu</label><input id="new-pass" name="MatKhau" type="password" required minlength="8" maxlength="128" autocomplete="new-password" /></div>
+            <div class="field"><label for="confirm">Nhập lại mật khẩu</label><input id="confirm" name="XacNhan" type="password" required minlength="8" maxlength="128" autocomplete="new-password" /></div></div>
+            <small class="muted">Mật khẩu từ 8 đến 128 ký tự.</small><button class="button wide">Tạo tài khoản</button>
+        </form><p>Đã có tài khoản? <a class="text-link" href="/dang-nhap">Đăng nhập</a></p>
+    </div>
+</section>

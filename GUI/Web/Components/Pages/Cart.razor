@@ -1,0 +1,22 @@
+@page "/gio-hang"
+<PageTitle>Giỏ hàng | TaiFashion</PageTitle>
+<div class="page-heading"><span class="eyebrow">LỰA CHỌN CỦA BẠN</span><h1>Giỏ hàng</h1><p class="muted">Một bước gần hơn đến phong cách của riêng bạn.</p></div><Notice />
+@if(error is not null) { <div class="notice error" role="alert">@error</div> }
+else if(lines.Count==0) { <div class="empty-state"><h2>Giỏ hàng đang trống</h2><p>Tìm một thiết kế phù hợp với bạn trong bộ sưu tập.</p><a class="button" href="/#bo-suu-tap">Khám phá sản phẩm</a></div> }
+else {
+    <div class="checkout-grid"><section aria-label="Sản phẩm trong giỏ" class="cart-items">
+    @foreach(var line in lines) {
+        <article class="cart-line"><img src="@line.HinhAnh" alt="@line.TenSP" width="110" height="140" /><div class="cart-product"><h2>@line.TenSP</h2><p class="muted">@line.Size · @line.MauSac</p><p>@Money(line.DonGia)</p><small class="@(line.SoLuong>line.Ton?"text-error":"muted")">Còn @line.Ton sản phẩm</small>
+            <form method="post" action="/gio-hang/cap-nhat" class="quantity-form"><AntiforgeryToken /><input type="hidden" name="MaBT" value="@line.MaBT" /><label class="sr-only" for="@("qty-"+line.MaBT)">Số lượng @line.TenSP</label><input id="@("qty-"+line.MaBT)" name="SoLuong" type="number" value="@line.SoLuong" min="1" max="99" required /><button class="text-button">Cập nhật</button><button class="text-button danger" name="Xoa" value="1" formnovalidate>Xóa</button></form>
+        </div><strong>@Money(line.ThanhTien)</strong></article>
+    }</section>
+    <aside class="checkout-panel"><h2>Thông tin đặt hàng</h2><div class="summary-row"><span>Tạm tính</span><strong>@Money(lines.Sum(x=>x.ThanhTien))</strong></div><p class="muted">Cửa hàng sẽ liên hệ theo số điện thoại đăng ký để xác nhận và thống nhất việc giao hàng.</p>
+    @if(Session.IsCustomer) {
+        <form method="post" action="/don-hang/dat" class="stack-form"><AntiforgeryToken /><input type="hidden" name="Token" value="@token" />
+            <div class="field"><label for="address">Địa chỉ giao hàng</label><textarea id="address" name="DiaChiGiao" required minlength="10" maxlength="200" autocomplete="street-address" rows="3"></textarea></div>
+            <div class="field"><label for="note">Ghi chú <span class="muted">(tùy chọn)</span></label><textarea id="note" name="GhiChu" maxlength="200" rows="2"></textarea></div>
+            <button class="button wide" disabled="@lines.Any(x=>x.SoLuong>x.Ton)">Đặt hàng <span aria-hidden="true">→</span></button>
+        </form><small class="muted">Đơn sẽ ở trạng thái chờ xác nhận. Chưa thanh toán trực tuyến.</small>
+    } else { <a class="button wide" href="/dang-nhap">Đăng nhập để đặt hàng</a><p class="muted">Bạn mới? <a href="/dang-ky">Tạo tài khoản</a></p> }
+    </aside></div>
+}

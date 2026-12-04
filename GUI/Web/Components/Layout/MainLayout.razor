@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+
+<a class="skip-link" href="#main">Đến nội dung chính</a>
+<div class="announcement">TAIFASHION · Mặc đẹp theo cách của bạn</div>
+<header class="site-header">
+    <a class="brand" href="/" aria-label="TaiFashion — trang chủ"><img src="/brand.svg" alt="" width="34" height="34" /><span>TAIFASHION<small>EVERYDAY, YOUR WAY</small></span></a>
+    <nav aria-label="Điều hướng chính">
+        <NavLink href="/" Match="NavLinkMatch.All">Bộ sưu tập</NavLink>
+        @if(Session.IsAdmin) { <NavLink href="/quan-tri/don-hang">Quản lý đơn hàng</NavLink> }
+        else { <NavLink href="/don-hang">Đơn của tôi</NavLink><NavLink href="/gio-hang">Giỏ hàng <span class="count">@Session.ReadCart().Sum(x=>x.SoLuong)</span></NavLink> }
+    </nav>
+    <div class="account-nav">
+        @if(Session.User.Identity?.IsAuthenticated==true)
+        {
+            <span class="account-name">@Session.User.Identity.Name</span>
+            <form method="post" action="/tai-khoan/dang-xuat"><AntiforgeryToken /><button class="text-button">Đăng xuất</button></form>
+        }
+        else { <a href="/dang-nhap">Đăng nhập</a><a class="button small" href="/dang-ky">Đăng ký</a> }
+    </div>
+</header>
+<main id="main" class="site-main">@Body</main>
+<footer class="site-footer"><a class="wordmark" href="/">TAIFASHION</a><p>Những lựa chọn nhỏ. Phong cách của riêng bạn.</p><a href="/quan-tri/dang-nhap">Dành cho quản trị</a><small>© @DateTime.Today.Year TaiFashion · Nhóm 12</small></footer>
+<div id="blazor-error-ui" data-nosnippet>Không thể kết nối. <a href="">Tải lại trang</a></div>
